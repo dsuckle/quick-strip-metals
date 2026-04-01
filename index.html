@@ -327,10 +327,9 @@
     const formRow = document.getElementById('form-row');
     const confirmMsg = document.getElementById('confirm-msg');
 
-    btn.addEventListener('click', function () {
+    btn.addEventListener('click', async function () {
       const email = input.value.trim();
 
-      // Basic email validation
       if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         input.focus();
         input.style.borderColor = '#8b3a2a';
@@ -338,10 +337,15 @@
         return;
       }
 
-      // Hide form, show confirmation
+      btn.disabled = true;
+      await fetch('https://formspree.io/f/mqeglydr', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      });
+
       formRow.style.display = 'none';
       confirmMsg.classList.add('visible');
-      btn.disabled = true;
     });
 
     // Clear error state on input
